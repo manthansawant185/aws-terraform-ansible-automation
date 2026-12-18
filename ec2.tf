@@ -71,6 +71,9 @@ resource "aws_instance" "aws_ansible_controller" {
     echo "[web:vars]" >> /home/ansible/hosts
     echo "ansible_password=root" >> /home/ansible/hosts
   EOF
+  tags = {
+    Name = "controller_node"
+  }
 }
 
 resource "aws_instance" "aws_ansible_node1" {
@@ -100,6 +103,9 @@ resource "aws_instance" "aws_ansible_node1" {
     systemctl restart sshd
 
   EOF
+  tags = {
+    Name = "ansible_node1"
+  }
 }
 
 resource "aws_instance" "aws_ansible_node2" {
@@ -130,6 +136,9 @@ resource "aws_instance" "aws_ansible_node2" {
     systemctl restart sshd
 
   EOF
+  tags = {
+    Name = "ansible_node2"
+  }
 }
 resource "aws_instance" "aws_ansible_node3" {
   ami                         = "ami-0b536f690ea18620e"
@@ -158,5 +167,7 @@ resource "aws_instance" "aws_ansible_node3" {
     systemctl restart sshd
 
   EOF
-
+  tags = {
+    Name = "ansible_node3"
+  }
 }
