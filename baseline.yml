@@ -4,13 +4,12 @@
   become: true
   gather_facts: true
 
-  vars: 
+  vars:
     system_timezone: Asia/Kolkata
 
     baseline_packages:
       - vim
       - git
-      - curl
       - wget
       - net-tools
       - htop
@@ -23,42 +22,42 @@
       - chronyd
       - sshd
 
-    tasks:
-      - name: Update yum packages
-        yum: 
-          name: "*"
-          state: latest
+  tasks:
+    - name: Update yum packages
+      yum:
+        name: "*"
+        state: latest
 
-      - name: Install essential packages
-        yum:
-          name: "{{ baseline_packages }}"
-          state: present
+    - name: Install essential packages
+      yum:
+        name: "{{ baseline_packages }}"
+        state: present
 
-      - name: configure timezone
-        timezone:
-          name: "{{ system_timezone }}"
+    - name: configure timezone
+      timezone:
+        name: "{{ system_timezone }}"
 
-      - name: Enable and start essential services
-        service:
-          name: {{item}}
-          state: started
-          enabled: true
-        loop: {{ baseline_services }}
+    - name: Enable and start essential services
+      service:
+        name: "{{item}}"
+        state: started
+        enabled: true
+      loop: "{{ baseline_services }}"
 
-      - name: verify configured timezone
-        command:
-          cmd: timedatectl show --property=Timezone --value
-        register: timezone_output
-        changed_when: false
+    - name: verify configured timezone
+      command:
+        cmd: timedatectl show --property=Timezone --value
+      register: timezone_output
+      changed_when: false
 
-      - name: display configured timezone
-        debug: 
-          msg: configured timezone {{ timezone_output.stdout }}
+    - name: display configured timezone
+      debug:
+        msg: configured timezone {{ timezone_output.stdout }}
 
-      - name: verify essential service 
-        command:
-          cmd: "systemctl is-active {{ item }}"
-        loop: {{ baseline_services }}
-        register: service_status
-        changed_when: false
-        failed_when: service_status.stdout != "active"
+    - name: verify essential service
+      command:
+        cmd: "systemctl is-active {{ item }}"
+      loop: "{{ baseline_services }}"
+      register: service_status
+      changed_when: false
+      failed_when: service_status.stdout != "active"
