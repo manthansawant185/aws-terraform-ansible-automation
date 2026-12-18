@@ -53,7 +53,7 @@ resource "aws_instance" "aws_ansible_controller" {
         -i /home/ansible/.ssh/id_ed25519.pub \
         ansible@${aws_instance.aws_ansible_node3.private_ip} && break || sleep 5
     done
-    echo "[default]" > /home/ansible/ansible.cfg
+    echo "[defaults]" > /home/ansible/ansible.cfg
     echo "inventory = /home/ansible/hosts" >> /home/ansible/ansible.cfg
     echo "remote_user = ansible" >> /home/ansible/ansible.cfg
     echo "host_key_checking = False" >> /home/ansible/ansible.cfg
