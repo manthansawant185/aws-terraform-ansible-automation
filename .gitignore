@@ -1,0 +1,68 @@
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraform.lock.hcl
+
+# Terraform variable files (may contain secrets)
+*.tfvars
+*.tfvars.json
+!terraform.tfvars.example
+
+# Sensitive credentials and keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.pub
+id_rsa
+id_ed25519
+.ssh/
+credentials
+credentials.*
+secrets/
+.env
+.env.*
+
+# AWS credentials
+.aws/
+aws-credentials
+.aws-credentials
+
+# Ansible
+*.retry
+vault_password_file
+ansible_vault_password
+
+# SSH and private keys
+known_hosts
+authorized_keys
+
+# Logs
+*.log
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python (if scripts are added later)
+__pycache__/
+*.py[cod]
+venv/
+.venv/
