@@ -1,0 +1,88 @@
+---
+- name: prepare managed node for Docker workload
+  hosts: all
+  become: yes
+  gather_facts: true
+  vars:
+    deploy_user: deploy
+
+    docker_package: docker
+    docker_service: docker
+
+    docker_log_driver: json-file
+    docker_log_max_size: "10m"
+    docker_log_max_file: "3"
+
+ 
+  tasks:
+    - name: Ensure docker is installed
+      yum:
+        name: "{{ docker_package }}"
+        state: present
+
+    - name: Create dedicated deployment deploy
+      user:
+        name: "{{ deploy_user }}"
+        shell: /bin/bash
+        create_home: true
+        state: present
+
+    - name: Configure docker user permission
+      user:
+        name: "{{ deploy_user }}"
+        groups: docker
+        append: true
+
+    - name: configure logging details 
+      copy:
+        dest: /etc/docker/daemon.json
+        owner: root
+        group: root
+        mode: "0664"
+        content: |
+          {
+            "log-driver": "{{ docker_log_driver }}"
+            "log-opts": {
+            "max-size": "{{ docker_log_max_size }}"
+            "max-file": "{{ docker_log_max_file }}"
+            }
+          }  
+      notify: restart docker
+
+    - name: enable and start docker 
+      service:
+        name: "{{ docker_service }}"
+        state: started
+        enabled: true
+    
+    - name: verify docker version
+      command:
+        cmd: "docker --version"
+      register: docker_version
+      changed_when: false
+
+    - name: display docker version
+      debug:
+        msg: "Installed Docker version is {{ docker_version.stdout }}"
+
+    - name: verify docker service
+      command:
+        cmd: "systemctl is-active docker"
+      register: docker_status
+      changed_when: false
+
+    - name: Display Docker service docker status
+      command: 
+        cmd: "Docker service Status is {{ docker_status.stdout }}"
+
+  handlers:  
+    - name: restart docker
+      service:
+        name: "{{ docker_service }}"
+        state: restarted
+
+
+
+
+    
+    
